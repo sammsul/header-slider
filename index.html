@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Responsive Header Slider</title>
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     body, html {
       margin: 0;
       padding: 0;
@@ -13,8 +17,8 @@
     #header-slider {
       position: relative;
       width: 100%;
-      height: 60vh; /* Responsive height */
-      max-height: 500px;
+      height: 60vh;
+      max-height: 600px;
       overflow: hidden;
     }
 
@@ -25,12 +29,12 @@
       object-fit: cover;
       opacity: 0;
       transition: opacity 1s ease-in-out, transform 1.5s ease;
-      transform: scale(1.05); /* Slight zoom effect */
+      transform: scale(1.05);
     }
 
     #header-slider img.active {
       opacity: 1;
-      transform: scale(1); /* Smooth zoom-in */
+      transform: scale(1);
     }
 
     /* Overlay for professional look */
@@ -39,11 +43,11 @@
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      background: rgba(0,0,0,0.3); /* Dark overlay */
+      background: rgba(0,0,0,0.3);
       pointer-events: none;
     }
 
-    /* Responsive text overlay (optional) */
+    /* Responsive text overlay */
     .slider-caption {
       position: absolute;
       bottom: 20px;
@@ -56,16 +60,67 @@
       background: rgba(0,0,0,0.5);
       padding: 10px 20px;
       border-radius: 5px;
+      z-index: 1;
+      max-width: 90%;
+      white-space: nowrap;
     }
 
-    /* Mobile adjustments */
-    @media (max-width: 768px) {
+    /* Desktop (1200px+) */
+    @media (min-width: 1200px) {
       #header-slider {
-        height: 40vh;
+        height: 65vh;
+        max-height: 700px;
+      }
+      .slider-caption {
+        font-size: 2.4rem;
+        padding: 14px 30px;
+      }
+    }
+
+    /* Laptop (992px - 1199px) */
+    @media (min-width: 992px) and (max-width: 1199.98px) {
+      #header-slider {
+        height: 60vh;
+      }
+      .slider-caption {
+        font-size: 2rem;
+      }
+    }
+
+    /* Tablet (768px - 991px) */
+    @media (min-width: 768px) and (max-width: 991.98px) {
+      #header-slider {
+        height: 50vh;
+      }
+      .slider-caption {
+        font-size: 1.5rem;
+        padding: 10px 18px;
+      }
+    }
+
+    /* Mobile landscape (576px - 767px) */
+    @media (min-width: 576px) and (max-width: 767.98px) {
+      #header-slider {
+        height: 45vh;
       }
       .slider-caption {
         font-size: 1.2rem;
         padding: 8px 15px;
+        white-space: normal;
+      }
+    }
+
+    /* Mobile portrait (below 576px) */
+    @media (max-width: 575.98px) {
+      #header-slider {
+        height: 35vh;
+        max-height: 280px;
+      }
+      .slider-caption {
+        font-size: 1rem;
+        padding: 6px 12px;
+        bottom: 12px;
+        white-space: normal;
       }
     }
   </style>
