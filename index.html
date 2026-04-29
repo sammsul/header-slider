@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Responsive Header Slider</title>
   <style>
     body, html {
       margin: 0;
       padding: 0;
+      overflow-x: hidden;
     }
 
     /* Header Slider Container */
     #header-slider {
       position: relative;
       width: 100%;
-      height: 60vh; /* Responsive height */
+      height: 60vh;
       max-height: 500px;
       overflow: hidden;
     }
@@ -25,25 +27,23 @@
       object-fit: cover;
       opacity: 0;
       transition: opacity 1s ease-in-out, transform 1.5s ease;
-      transform: scale(1.05); /* Slight zoom effect */
+      transform: scale(1.05);
     }
 
     #header-slider img.active {
       opacity: 1;
-      transform: scale(1); /* Smooth zoom-in */
+      transform: scale(1);
     }
 
-    /* Overlay for professional look */
     #header-slider::after {
       content: "";
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      background: rgba(0,0,0,0.3); /* Dark overlay */
+      background: rgba(0,0,0,0.3);
       pointer-events: none;
     }
 
-    /* Responsive text overlay (optional) */
     .slider-caption {
       position: absolute;
       bottom: 20px;
@@ -56,9 +56,9 @@
       background: rgba(0,0,0,0.5);
       padding: 10px 20px;
       border-radius: 5px;
+      z-index: 1;
     }
 
-    /* Mobile adjustments */
     @media (max-width: 768px) {
       #header-slider {
         height: 40vh;
@@ -68,29 +68,190 @@
         padding: 8px 15px;
       }
     }
+
+    /* ===== Moving Message Box ===== */
+    .moving-box {
+      position: fixed;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border-radius: 50px;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(0, 102, 255, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      z-index: 9999;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .moving-box:hover {
+      transform: scale(1.08);
+      box-shadow:
+        0 6px 30px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(0, 102, 255, 0.3),
+        0 0 60px rgba(255, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .moving-box .flag-bar {
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      width: 80%;
+      height: 3px;
+      border-radius: 0 0 50px 50px;
+      background: linear-gradient(90deg, #000, #fff, #009736, #ee2a35);
+      opacity: 0.8;
+    }
+
+    .moving-box .glow-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00ff88;
+      margin-right: 10px;
+      vertical-align: middle;
+      animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 6px #00ff88; }
+      50% { opacity: 0.4; box-shadow: 0 0 12px #00ff88; }
+    }
+
+    .moving-box .slogan-text {
+      display: inline-block;
+      vertical-align: middle;
+      background: linear-gradient(90deg, #fff, #e0e0e0, #fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer-text 3s linear infinite;
+    }
+
+    @keyframes shimmer-text {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @media (max-width: 768px) {
+      .moving-box {
+        font-size: 14px;
+        padding: 8px 18px;
+      }
+    }
   </style>
 </head>
 <body>
   <div id="header-slider">
     <img src="https://drive.google.com/file/d/1qakm7EApAprHRDt80TjZr8BEKgC93gzB/view?usp=sharing" class="slide active">
     <img src="https://drive.google.com/file/d/1Je3WXTiK00TuRRUUmAGzrOSmfTmBCrql/view?usp=sharing" class="slide">
-
     <div class="slider-caption">Welcome to My Academy</div>
   </div>
 
+  <!-- Moving Message Box -->
+  <div class="moving-box" id="movingBox">
+    <span class="glow-dot"></span>
+    <span class="slogan-text">Save Palestine</span>
+    <div class="flag-bar"></div>
+  </div>
+
   <script>
-    let slides = document.querySelectorAll("#header-slider .slide");
-    let index = 0;
+    // ===== Header Slider =====
+    (function () {
+      var slides = document.querySelectorAll("#header-slider .slide");
+      var slideIndex = 0;
 
-    function showSlide() {
-      slides.forEach((slide, i) => {
-        slide.classList.remove("active");
-        if (i === index) slide.classList.add("active");
+      function showSlide() {
+        slides.forEach(function (slide, i) {
+          slide.classList.remove("active");
+          if (i === slideIndex) slide.classList.add("active");
+        });
+        slideIndex = (slideIndex + 1) % slides.length;
+      }
+
+      setInterval(showSlide, 4000);
+    })();
+
+    // ===== Moving Message Box =====
+    (function () {
+      var box = document.getElementById("movingBox");
+      var sloganEl = box.querySelector(".slogan-text");
+
+      var slogans = [
+        "\ud83d\udd4a\ufe0f Save Palestine \ud83d\udd4a\ufe0f",
+        "\u270c\ufe0f Stop Bombs \u270c\ufe0f",
+        "\u2764\ufe0f Stop War \u2764\ufe0f",
+        "\ud83c\udf0d Spread Peace \ud83c\udf0d",
+        "\ud83c\uddf5\ud83c\uddf8 Free Palestine \ud83c\uddf5\ud83c\uddf8"
+      ];
+
+      var sloganIndex = 0;
+      var paused = false;
+
+      // Position and velocity
+      var x = Math.random() * (window.innerWidth - 250);
+      var y = Math.random() * (window.innerHeight - 60);
+      var vx = 1.5;
+      var vy = 1.2;
+
+      box.style.left = x + "px";
+      box.style.top = y + "px";
+
+      // Pause on hover
+      box.addEventListener("mouseenter", function () {
+        paused = true;
       });
-      index = (index + 1) % slides.length;
-    }
+      box.addEventListener("mouseleave", function () {
+        paused = false;
+      });
 
-    setInterval(showSlide, 4000); // প্রতি ৪ সেকেন্ডে ছবি পরিবর্তন হবে
+      // Rotate slogans
+      setInterval(function () {
+        sloganIndex = (sloganIndex + 1) % slogans.length;
+        sloganEl.style.opacity = "0";
+        sloganEl.style.transition = "opacity 0.4s ease";
+        setTimeout(function () {
+          sloganEl.textContent = slogans[sloganIndex];
+          sloganEl.style.opacity = "1";
+        }, 400);
+      }, 4000);
+
+      // Animation loop
+      function animate() {
+        if (!paused) {
+          var boxRect = box.getBoundingClientRect();
+          var maxX = window.innerWidth - boxRect.width;
+          var maxY = window.innerHeight - boxRect.height;
+
+          x += vx;
+          y += vy;
+
+          // Bounce off edges
+          if (x <= 0) { x = 0; vx = Math.abs(vx); }
+          if (x >= maxX) { x = maxX; vx = -Math.abs(vx); }
+          if (y <= 0) { y = 0; vy = Math.abs(vy); }
+          if (y >= maxY) { y = maxY; vy = -Math.abs(vy); }
+
+          box.style.left = x + "px";
+          box.style.top = y + "px";
+        }
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
   </script>
 </body>
 </html>
